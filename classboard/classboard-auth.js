@@ -1043,6 +1043,7 @@
     else if (!compact && /computer organisation|computer organization|data structures/.test(subjectName)) row.dataset.subjectColor = 'yellow';
     else if (!compact && /java/.test(subjectName)) row.dataset.subjectColor = 'orange';
     else if (!compact && /soft skills/.test(subjectName)) row.dataset.subjectColor = 'rose';
+    else if (!compact && /universal human values|professional ethics|\buhvpe\b|\buhv\b/.test(subjectName)) row.dataset.subjectColor = 'teal';
     const dateBox = document.createElement('div');
     if (compact) {
       dateBox.className = 'reminder-date';
@@ -1819,6 +1820,7 @@
     if (/java/i.test(name)) return 'color-java';
     if (/computer organisation|computer organization|\bcom\b|data structures|\bdsc\b/i.test(name)) return 'color-com';
     if (/soft skills/i.test(name)) return 'color-soft-skills';
+    if (/universal human values|professional ethics|\buhvpe\b|\buhv\b/i.test(name)) return 'color-uhvpe';
     return 'color-default';
   }
 
