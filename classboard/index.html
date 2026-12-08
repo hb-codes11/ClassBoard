@@ -512,12 +512,14 @@
     .resource-card[data-subject-color="ai"] { --resource-accent: #d94b55; }
     .resource-card[data-subject-color="java"] { --resource-accent: #d77a15; }
     .resource-card[data-subject-color="com"] { --resource-accent: #ad7a00; }
+    .resource-card[data-subject-color="uhvpe"] { --resource-accent: #0e9aa7; }
     .resource-card[data-subject-color="default"] { --resource-accent: var(--blue); }
     [data-theme="dark"] .resource-card[data-subject-color="se"] { --resource-accent: #c9a5ff; }
     [data-theme="dark"] .resource-card[data-subject-color="sa"] { --resource-accent: #63e6a8; }
     [data-theme="dark"] .resource-card[data-subject-color="ai"] { --resource-accent: #ff747e; }
     [data-theme="dark"] .resource-card[data-subject-color="java"] { --resource-accent: #ffad4d; }
     [data-theme="dark"] .resource-card[data-subject-color="com"] { --resource-accent: #ffdc55; }
+    [data-theme="dark"] .resource-card[data-subject-color="uhvpe"] { --resource-accent: #4fd1c5; }
     .resource-card .resource-title { font-size: 14px; font-weight: 670; line-height: 1.35; letter-spacing: -.01em; }
     .resource-card .resource-meta { display: grid; gap: 2px; min-width: 0; max-width: 100%; white-space: normal; font-size: 11px; line-height: 1.4; }
     .resource-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
@@ -605,6 +607,8 @@
     .mst-exam-card[data-subject-color="sa"],
     .mst-exam-card[data-subject-color="green"] { --mst-accent: #27a77a; }
     .mst-exam-card[data-subject-color="rose"] { --mst-accent: #d35d87; }
+    .mst-exam-card[data-subject-color="uhvpe"],
+    .mst-exam-card[data-subject-color="teal"] { --mst-accent: #0e9aa7; }
     .mst-exam-card[data-subject-color="default"] { --mst-accent: var(--blue); }
 
     [data-theme="dark"] .mst-exam-card[data-subject-color="java"],
@@ -618,6 +622,8 @@
     [data-theme="dark"] .mst-exam-card[data-subject-color="sa"],
     [data-theme="dark"] .mst-exam-card[data-subject-color="green"] { --mst-accent: #63e6a8; }
     [data-theme="dark"] .mst-exam-card[data-subject-color="rose"] { --mst-accent: #ff85ad; }
+    [data-theme="dark"] .mst-exam-card[data-subject-color="uhvpe"],
+    [data-theme="dark"] .mst-exam-card[data-subject-color="teal"] { --mst-accent: #4fd1c5; }
     [data-theme="dark"] .mst-exam-card[data-subject-color="default"] { --mst-accent: #60a5fa; }
 
     .mst-exam-date { display:grid; place-items:center; min-height:56px; border-radius:10px; background:color-mix(in srgb,var(--mst-accent) 12%,var(--surface)); color:var(--mst-accent); font-size:13px; font-weight:750; text-align:center; transition:background-color .15s ease, color .15s ease; }
@@ -672,6 +678,7 @@
     .class-log-session[data-subject-color="orange"] { --class-accent: #ed8a22; }
     .class-log-session[data-subject-color="yellow"] { --class-accent: #d8a20b; }
     .class-log-session[data-subject-color="rose"] { --class-accent: #d35d87; }
+    .class-log-session[data-subject-color="teal"] { --class-accent: #0e9aa7; }
     .class-log-time { display: grid; place-items: center; min-height: 38px; padding: 4px 6px; border-radius: 8px; background: var(--blue-soft); color: var(--blue); font-size: 11px; font-weight: 750; text-align: center; }
     .class-log-session .list-main { grid-column: 2; grid-row: 1; }
     .class-log-session .list-title { font-size: 13px; line-height: 1.3; }
@@ -2510,6 +2517,15 @@
       color: #f472b6;
     }
 
+    .notification-icon-tile.color-uhvpe {
+      background: #e2f7f9;
+      color: #0e9aa7;
+    }
+    [data-theme="dark"] .notification-icon-tile.color-uhvpe {
+      background: rgba(14, 154, 167, 0.2);
+      color: #4fd1c5;
+    }
+
     .notification-icon-tile.color-important {
       background: #fff9e6;
       color: #d8a20b;
@@ -2722,6 +2738,9 @@
     #page-resources .resource-card[data-subject="Soft Skills"],
     #page-resources .resource-card[data-subject*="Soft Skills" i],
     #page-resources .resource-card[data-subject-color="soft-skills"] { --resource-accent: #D35D87; }
+    #page-resources .resource-card[data-subject="Universal Human Values & Professional Ethics"],
+    #page-resources .resource-card[data-subject*="Universal Human Values" i],
+    #page-resources .resource-card[data-subject-color="uhvpe"] { --resource-accent: #0E9AA7; }
 
     /* Subject Accent Colours (Dark) */
     [data-theme="dark"] #page-resources .resource-card[data-subject-color="se"] { --resource-accent: #C9A5FF; }
@@ -2732,6 +2751,9 @@
     [data-theme="dark"] #page-resources .resource-card[data-subject="Soft Skills"],
     [data-theme="dark"] #page-resources .resource-card[data-subject*="Soft Skills" i],
     [data-theme="dark"] #page-resources .resource-card[data-subject-color="soft-skills"] { --resource-accent: #FF85AD; }
+    [data-theme="dark"] #page-resources .resource-card[data-subject="Universal Human Values & Professional Ethics"],
+    [data-theme="dark"] #page-resources .resource-card[data-subject*="Universal Human Values" i],
+    [data-theme="dark"] #page-resources .resource-card[data-subject-color="uhvpe"] { --resource-accent: #4FD1C5; }
 
     #page-resources .page-heading {
       display: flex;
@@ -3974,6 +3996,11 @@
     .subject-attendance[data-subject-name*="SS"],
     .subject-attendance[data-attendance-subject-name*="Soft Skills"] { --sc: #d35d87 !important; }
 
+    /* Universal Human Values & Professional Ethics - TEAL */
+    .subject-attendance[data-subject-name*="Universal Human Values"],
+    .subject-attendance[data-subject-name*="UHVPE"],
+    .subject-attendance[data-attendance-subject-name*="Universal Human Values"] { --sc: #0e9aa7 !important; }
+
     /* ===== Dark Mode Variants ===== */
     [data-theme="dark"] .subject-attendance[data-subject-name*="Software"],
     [data-theme="dark"] .subject-attendance[data-subject-name*="SE"],
@@ -4006,6 +4033,10 @@
     [data-theme="dark"] .subject-attendance[data-subject-name*="Soft Skills"],
     [data-theme="dark"] .subject-attendance[data-subject-name*="SS"],
     [data-theme="dark"] .subject-attendance[data-attendance-subject-name*="Soft Skills"] { --sc: #ff85ad !important; }
+
+    [data-theme="dark"] .subject-attendance[data-subject-name*="Universal Human Values"],
+    [data-theme="dark"] .subject-attendance[data-subject-name*="UHVPE"],
+    [data-theme="dark"] .subject-attendance[data-attendance-subject-name*="Universal Human Values"] { --sc: #4fd1c5 !important; }
 </style>
 <style id="cb-chip-fix">
     /* active filter chip: always a solid fill with readable text */
@@ -5770,7 +5801,7 @@
         <section class="page-view" id="page-resources">
           <div class="page-heading"><div><div class="eyebrow">Study materials</div><h1>Notes &amp; Syllabus</h1><div class="page-description">Find class notes, lab manuals, exam papers and the syllabus.</div></div><button class="primary-button drive-add-button" id="openResourceUpload" type="button" hidden aria-expanded="false" aria-controls="resourceUploadPanel"><span aria-hidden="true">＋</span> Add resource</button></div>
           <article class="panel resource-upload-panel" id="resourceUploadPanel" hidden><div class="panel-header"><div><div class="panel-title">Upload class material</div><div class="panel-sub">Publish one or more PDF, Word, or PowerPoint files (max 10 MB each).</div></div></div><form class="workspace-form" id="crResourceForm"><label class="field-label" id="crResourceSubjectLabel">Subject<select class="select-field" id="crResourceSubject" name="subject" required><option value="">Select a subject</option></select></label><label class="field-label">Resource type<select class="select-field" name="type"><option>Notes</option><option>Syllabus</option><option>Lab manual</option><option>MST / PYQs</option><option>Academic calendar</option></select></label><label class="field-label" id="crResourceVisibilityLabel">Visibility<select class="select-field" id="crResourceVisibility" name="visibility"><option value="authenticated">Class members only (Authenticated)</option><option value="public">Public (Visible on IBM Resources &amp; Class)</option><option value="private">Private (Restricted / Draft)</option></select></label><label class="field-label">Display name<input class="text-field" name="title" placeholder="Optional for multiple files; filenames are used" required maxlength="180"></label><label class="field-label">Resource file<input class="text-field" type="file" name="file" accept=".pdf,.docx,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation" multiple required></label><div class="form-actions"><button class="primary-button" type="submit">Upload and publish</button><button class="secondary-button" id="cancelResourceUpload" type="button">Cancel</button></div></form></article>
-          <div class="toolbar"><input class="search-field" id="resourceSearch" placeholder="Search by subject or file name" aria-label="Search resources"><select class="select-field" id="subjectFilter" aria-label="Filter by subject"><option value="all">All subjects</option><option>Software Engineering</option><option>Statistical Analysis</option><option>Computer Organisation &amp; Microprocessors</option><option>Java Programming</option><option>Soft Skills</option><option>Artificial Intelligence</option></select></div>
+          <div class="toolbar"><input class="search-field" id="resourceSearch" placeholder="Search by subject or file name" aria-label="Search resources"><select class="select-field" id="subjectFilter" aria-label="Filter by subject"><option value="all">All subjects</option><option>Software Engineering</option><option>Statistical Analysis</option><option>Computer Organisation &amp; Microprocessors</option><option>Java Programming</option><option>Soft Skills</option><option>Artificial Intelligence</option><option>Universal Human Values &amp; Professional Ethics</option></select></div>
           <div class="tabs"><button class="tab active" data-resource-type="all">All files</button><button class="tab" data-resource-type="Notes">Notes</button><button class="tab" data-resource-type="Syllabus">Syllabus</button><button class="tab" data-resource-type="Lab manual">Lab manuals</button><button class="tab" data-resource-type="MST / PYQs">MST / PYQs</button></div>
           <div class="resource-grid" id="resourceGrid"></div><div class="empty-filter" id="resourceEmpty">No files match. Try a different search.</div>
         </section>
@@ -5851,7 +5882,7 @@
 
         <section class="page-view" id="page-classes">
           <div class="page-heading"><div><div class="eyebrow">AI &amp; Analytics - A (INTEL-1)</div><h1>Class Log</h1><div class="page-description">View your scheduled lectures and labs by subject, date, and batch.</div></div></div>
-          <div class="toolbar"><select class="select-field" id="classSubjectFilter" aria-label="Choose subject"><option value="all">All subjects</option><option>Software Engineering</option><option>Statistical Analysis</option><option>Computer Organisation &amp; Microprocessors</option><option>Java Programming</option><option>Soft Skills</option><option>Artificial Intelligence</option></select><select class="select-field" id="classMonthFilter" aria-label="Choose month"><option value="October 2026">October 2026</option><option value="September 2026">September 2026</option></select></div>
+          <div class="toolbar"><select class="select-field" id="classSubjectFilter" aria-label="Choose subject"><option value="all">All subjects</option><option>Software Engineering</option><option>Statistical Analysis</option><option>Computer Organisation &amp; Microprocessors</option><option>Java Programming</option><option>Soft Skills</option><option>Artificial Intelligence</option><option>Universal Human Values &amp; Professional Ethics</option></select><select class="select-field" id="classMonthFilter" aria-label="Choose month"><option value="October 2026">October 2026</option><option value="September 2026">September 2026</option></select></div>
           <article class="panel" id="classLogList"></article><div class="page-description" style="margin-top:12px">Only CRs can edit saved class-log entries. CRs and admins can remove an incorrect entry. Class history does not update official attendance. Use the attendance planner for your own figures.</div>
         </section>
 
@@ -5868,6 +5899,7 @@
                 <div class="subject-attendance" data-subject-card data-subject-name="Soft Skills" data-section="both"><div class="subject-attendance-top"><div><div class="subject-attendance-name">Soft Skills</div><div class="subject-attendance-count"><span data-attended>0</span> of <span data-held>0</span> classes attended</div></div><div class="subject-attendance-percent" data-percent>—</div></div><div class="progress"><span style="--percent:0%"></span></div><form class="subject-calculator"><label class="field-label">Classes held so far<input class="text-field subject-held" type="number" min="0" value="0" required></label><label class="field-label">Attended so far<input class="text-field subject-attended" type="number" min="0" value="0" required></label><button class="secondary-button" type="submit">Update record</button></form><div class="planner-label">Plan upcoming classes <span class="attendance-hint">· 75% target</span></div><div class="planner-inputs"><label class="field-label">Upcoming classes<input class="text-field future-held" type="number" min="0" value="0" inputmode="numeric"></label><label class="field-label">Plan to attend<input class="text-field future-attend" type="number" min="0" value="0" inputmode="numeric"></label></div><div class="planner-results"><div class="planner-result"><div class="planner-result-label">Projected attendance</div><div class="planner-result-value" data-projected>—</div></div><div class="planner-result"><div class="planner-result-label">Safe classes to miss</div><div class="planner-result-value" data-safe-misses>—</div></div><div class="planner-result"><div class="planner-result-label">Attend in a row to recover</div><div class="planner-result-value" data-recovery>—</div></div></div><div class="planner-guidance" data-guidance>Enter upcoming classes to see your plan.</div></div>
                 <div class="subject-attendance" data-subject-card data-subject-name="Artificial Intelligence" data-section="intel"><div class="subject-attendance-top"><div><div class="subject-attendance-name">Artificial Intelligence (AI)</div><div class="subject-attendance-count"><span data-attended>0</span> of <span data-held>0</span> classes attended</div></div><div class="subject-attendance-percent" data-percent>—</div></div><div class="progress"><span style="--percent:0%"></span></div><form class="subject-calculator"><label class="field-label">Classes held so far<input class="text-field subject-held" type="number" min="0" value="0" required></label><label class="field-label">Attended so far<input class="text-field subject-attended" type="number" min="0" value="0" required></label><button class="secondary-button" type="submit">Update record</button></form><div class="planner-label">Plan upcoming classes <span class="attendance-hint">· 75% target</span></div><div class="planner-inputs"><label class="field-label">Upcoming classes<input class="text-field future-held" type="number" min="0" value="0" inputmode="numeric"></label><label class="field-label">Plan to attend<input class="text-field future-attend" type="number" min="0" value="0" inputmode="numeric"></label></div><div class="planner-results"><div class="planner-result"><div class="planner-result-label">Projected attendance</div><div class="planner-result-value" data-projected>—</div></div><div class="planner-result"><div class="planner-result-label">Safe classes to miss</div><div class="planner-result-value" data-safe-misses>—</div></div><div class="planner-result"><div class="planner-result-label">Attend in a row to recover</div><div class="planner-result-value" data-recovery>—</div></div></div><div class="planner-guidance" data-guidance>Enter upcoming classes to see your plan.</div></div>
                 <div class="subject-attendance" data-subject-card data-subject-name="Machine Learning" data-section="ibm"><div class="subject-attendance-top"><div><div class="subject-attendance-name">Machine Learning (ML)</div><div class="subject-attendance-count"><span data-attended>0</span> of <span data-held>0</span> classes attended</div></div><div class="subject-attendance-percent" data-percent>—</div></div><div class="progress"><span style="--percent:0%"></span></div><form class="subject-calculator"><label class="field-label">Classes held so far<input class="text-field subject-held" type="number" min="0" value="0" required></label><label class="field-label">Attended so far<input class="text-field subject-attended" type="number" min="0" value="0" required></label><button class="secondary-button" type="submit">Update record</button></form><div class="planner-label">Plan upcoming classes <span class="attendance-hint">· 75% target</span></div><div class="planner-inputs"><label class="field-label">Upcoming classes<input class="text-field future-held" type="number" min="0" value="0" inputmode="numeric"></label><label class="field-label">Plan to attend<input class="text-field future-attend" type="number" min="0" value="0" inputmode="numeric"></label></div><div class="planner-results"><div class="planner-result"><div class="planner-result-label">Projected attendance</div><div class="planner-result-value" data-projected>—</div></div><div class="planner-result"><div class="planner-result-label">Safe classes to miss</div><div class="planner-result-value" data-safe-misses>—</div></div><div class="planner-result"><div class="planner-result-label">Attend in a row to recover</div><div class="planner-result-value" data-recovery>—</div></div></div><div class="planner-guidance" data-guidance>Enter upcoming classes to see your plan.</div></div>
+                <div class="subject-attendance" data-subject-card data-subject-name="Universal Human Values &amp; Professional Ethics" data-section="both"><div class="subject-attendance-top"><div><div class="subject-attendance-name">Universal Human Values &amp; Professional Ethics (UHVPE)</div><div class="subject-attendance-count"><span data-attended>0</span> of <span data-held>0</span> classes attended</div></div><div class="subject-attendance-percent" data-percent>—</div></div><div class="progress"><span style="--percent:0%"></span></div><form class="subject-calculator"><label class="field-label">Classes held so far<input class="text-field subject-held" type="number" min="0" value="0" required></label><label class="field-label">Attended so far<input class="text-field subject-attended" type="number" min="0" value="0" required></label><button class="secondary-button" type="submit">Update record</button></form><div class="planner-label">Plan upcoming classes <span class="attendance-hint">· 75% target</span></div><div class="planner-inputs"><label class="field-label">Upcoming classes<input class="text-field future-held" type="number" min="0" value="0" inputmode="numeric"></label><label class="field-label">Plan to attend<input class="text-field future-attend" type="number" min="0" value="0" inputmode="numeric"></label></div><div class="planner-results"><div class="planner-result"><div class="planner-result-label">Projected attendance</div><div class="planner-result-value" data-projected>—</div></div><div class="planner-result"><div class="planner-result-label">Safe classes to miss</div><div class="planner-result-value" data-safe-misses>—</div></div><div class="planner-result"><div class="planner-result-label">Attend in a row to recover</div><div class="planner-result-value" data-recovery>—</div></div></div><div class="planner-guidance" data-guidance>Enter upcoming classes to see your plan.</div></div>
               </article>
               <article class="panel attendance-summary-panel" id="attendanceSummaryCard">
                 <div class="panel-header">
@@ -6013,11 +6045,11 @@
               </article>
               <article class="panel">
                 <div class="panel-header"><div><div class="panel-title">Log a class</div><div class="panel-sub">Lectures count once for both batches. For labs, add separate A1 and A2 entries. This does not change official attendance.</div></div></div>
-                <form class="workspace-form" id="crClassForm"><label class="field-label">Subject<select class="select-field" name="subject"><option>Software Engineering</option><option>Statistical Analysis (SA)</option><option>Computer Organisation &amp; Microprocessors (COM)</option><option>Java Programming</option><option>Soft Skills</option><option>Artificial Intelligence (AI)</option></select></label><label class="field-label">Class type<select class="select-field" name="sessionType"><option>Lecture</option><option>Lab</option></select></label><label class="field-label" data-lab-batch-field>Lab batch<select class="select-field" name="batch"><option>All students</option><option>A1</option><option>A2</option></select></label><div class="toolbar" style="margin:0"><label class="field-label" style="flex:1">Date<input class="text-field" type="date" name="date" required></label><label class="field-label" style="flex:1">Class number<input class="text-field" type="number" min="1" name="classNumber" placeholder="e.g. 21" required></label></div><label class="field-label">Status<select class="select-field" name="status"><option>Held</option><option>No class</option></select></label><label class="field-label">Topic or note<input class="text-field" name="note" placeholder="What was covered? (optional)" maxlength="120"></label><div class="form-actions"><button class="primary-button" type="submit">Save class log</button></div></form>
+                <form class="workspace-form" id="crClassForm"><label class="field-label">Subject<select class="select-field" name="subject"><option>Software Engineering</option><option>Statistical Analysis (SA)</option><option>Computer Organisation &amp; Microprocessors (COM)</option><option>Java Programming</option><option>Soft Skills</option><option>Artificial Intelligence (AI)</option><option>Universal Human Values &amp; Professional Ethics (UHVPE)</option></select></label><label class="field-label">Class type<select class="select-field" name="sessionType"><option>Lecture</option><option>Lab</option></select></label><label class="field-label" data-lab-batch-field>Lab batch<select class="select-field" name="batch"><option>All students</option><option>A1</option><option>A2</option></select></label><div class="toolbar" style="margin:0"><label class="field-label" style="flex:1">Date<input class="text-field" type="date" name="date" required></label><label class="field-label" style="flex:1">Class number<input class="text-field" type="number" min="1" name="classNumber" placeholder="e.g. 21" required></label></div><label class="field-label">Status<select class="select-field" name="status"><option>Held</option><option>No class</option></select></label><label class="field-label">Topic or note<input class="text-field" name="note" placeholder="What was covered? (optional)" maxlength="120"></label><div class="form-actions"><button class="primary-button" type="submit">Save class log</button></div></form>
               </article>
               <article class="panel">
                 <div class="panel-header"><div><div class="panel-title">Add to the timetable</div><div class="panel-sub">Lectures apply to both batches. Schedule each lab separately for A1 or A2.</div></div></div>
-                <form class="workspace-form" id="crScheduleForm"><div id="scheduleEntries"><div class="schedule-entry"><label class="field-label">Subject<select class="select-field" name="subject"><option>Software Engineering</option><option>Statistical Analysis (SA)</option><option>Computer Organisation &amp; Microprocessors (COM)</option><option>Java Programming</option><option>Soft Skills</option><option>Artificial Intelligence (AI)</option></select></label><label class="field-label">Class type<select class="select-field" name="sessionType"><option>Lecture</option><option>Lab</option></select></label><label class="field-label" data-lab-batch-field>Lab batch<select class="select-field" name="batch"><option>All students</option><option>A1</option><option>A2</option></select></label><div class="toolbar" style="margin:0"><label class="field-label" style="flex:1">Date<input class="text-field" type="date" name="date" required></label><label class="field-label" style="flex:1">Start time<input class="text-field" type="time" name="time" required></label></div><label class="field-label">Room / lab<input class="text-field" name="room" placeholder="Building or room number" required maxlength="60"></label></div></div><div class="form-actions"><button class="secondary-button" id="addScheduleEntry" type="button">＋ Add another schedule</button><button class="primary-button" type="submit">Add schedules</button></div></form><div id="crScheduleList" class="workspace-table"></div>
+                <form class="workspace-form" id="crScheduleForm"><div id="scheduleEntries"><div class="schedule-entry"><label class="field-label">Subject<select class="select-field" name="subject"><option>Software Engineering</option><option>Statistical Analysis (SA)</option><option>Computer Organisation &amp; Microprocessors (COM)</option><option>Java Programming</option><option>Soft Skills</option><option>Artificial Intelligence (AI)</option><option>Universal Human Values &amp; Professional Ethics (UHVPE)</option></select></label><label class="field-label">Class type<select class="select-field" name="sessionType"><option>Lecture</option><option>Lab</option></select></label><label class="field-label" data-lab-batch-field>Lab batch<select class="select-field" name="batch"><option>All students</option><option>A1</option><option>A2</option></select></label><div class="toolbar" style="margin:0"><label class="field-label" style="flex:1">Date<input class="text-field" type="date" name="date" required></label><label class="field-label" style="flex:1">Start time<input class="text-field" type="time" name="time" required></label></div><label class="field-label">Room / lab<input class="text-field" name="room" placeholder="Building or room number" required maxlength="60"></label></div></div><div class="form-actions"><button class="secondary-button" id="addScheduleEntry" type="button">＋ Add another schedule</button><button class="primary-button" type="submit">Add schedules</button></div></form><div id="crScheduleList" class="workspace-table"></div>
               </article>
               <article class="panel"><div class="panel-header"><div><div class="panel-title">Add a reminder</div><div class="panel-sub">Share a deadline or date students should remember.</div></div></div><form class="workspace-form" id="crReminderForm"><label class="field-label">Reminder<input class="text-field" name="title" placeholder="e.g. Submit lab record" required maxlength="90"></label><label class="field-label">Date<input class="text-field" type="date" name="date" required></label><label class="field-label">Details<input class="text-field" name="details" placeholder="Time, room, details or session link" maxlength="140"></label><div class="form-actions"><button class="primary-button" type="submit">Publish reminder</button></div></form></article>
             </div>
@@ -6634,7 +6666,8 @@
             /artificial intelligence|machine learning|\bml\b/i.test(name) ? 'ai' :
             /java/i.test(name) ? 'java' :
             /computer organisation|computer organization|\bcom\b|data structures|\bdsc\b/i.test(name) ? 'com' :
-            /soft skills/i.test(name) ? 'rose' : 'default';
+            /soft skills/i.test(name) ? 'rose' :
+            /universal human values|professional ethics|\buhvpe\b|\buhv\b/i.test(name) ? 'teal' : 'default';
         }
       });
     }
@@ -6879,7 +6912,7 @@
       card.className = 'resource-card';
       card.dataset.subject = data.get('subject');
       const resourceSubject = String(data.get('subject')).toLowerCase();
-      card.dataset.subjectColor = /software engineering/.test(resourceSubject) ? 'se' : /statistical analysis/.test(resourceSubject) ? 'sa' : /artificial intelligence|machine learning|\bml\b/.test(resourceSubject) ? 'ai' : /java/.test(resourceSubject) ? 'java' : /computer organisation|computer organization|\bcom\b|data structures|\bdsc\b/.test(resourceSubject) ? 'com' : 'default';
+      card.dataset.subjectColor = /software engineering/.test(resourceSubject) ? 'se' : /statistical analysis/.test(resourceSubject) ? 'sa' : /artificial intelligence|machine learning|\bml\b/.test(resourceSubject) ? 'ai' : /java/.test(resourceSubject) ? 'java' : /computer organisation|computer organization|\bcom\b|data structures|\bdsc\b/.test(resourceSubject) ? 'com' : /soft skills/.test(resourceSubject) ? 'soft-skills' : /universal human values|professional ethics|\buhvpe\b|\buhv\b/.test(resourceSubject) ? 'uhvpe' : 'default';
       card.dataset.type = data.get('type');
       card.dataset.search = `${data.get('title')} ${data.get('subject')} ${data.get('type')}`.toLowerCase();
       const icon = document.createElement('div'); icon.className = 'file-icon'; icon.textContent = file.name.split('.').pop().toUpperCase();
@@ -7015,7 +7048,7 @@
       card.dataset.attendanceMode = 'lecture';
       card.dataset.attendanceSubjectName = card.dataset.subjectName;
       attendanceGrid.append(card);
-      if (card.dataset.subjectName.includes('Soft Skills')) return;
+      if (card.dataset.subjectName.includes('Soft Skills') || card.dataset.subjectName.includes('Universal Human Values')) return;
       const labCard = card.cloneNode(true);
       labCard.dataset.attendanceMode = 'lab';
       labCard.dataset.subjectName = `${card.dataset.subjectName} Lab`;
@@ -7213,13 +7246,13 @@
   <script src="supabase-config.js"></script>
   <script src="activity-tracker.js?v=2"></script>
   <script src="founder-intelligence.js?v=56"></script>
-  <script src="classboard-auth.js?v=54"></script>
+  <script src="classboard-auth.js?v=55"></script>
   <script src="push-manager.js?v=4"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="./attendance-calendar.js?v=18"></script>
+  <script src="./attendance-calendar.js?v=19"></script>
   <script>
     (() => {
       const slide = document.getElementById('notificationSlide');
@@ -7304,7 +7337,8 @@
       'Java Programming': '#ED8A22',
       'Artificial Intelligence': '#DF4C55',
       'Artificial Intelligence (AI)': '#DF4C55',
-      'Soft Skills': '#D35D87'
+      'Soft Skills': '#D35D87',
+      'Universal Human Values & Professional Ethics': '#0E9AA7'
     };
 
     function getSubjectColor(name) {
@@ -7390,7 +7424,8 @@
       { name: 'Computer Organisation & Microprocessors', alias: 'COM' },
       { name: 'Java Programming', alias: 'Java' },
       { name: 'Artificial Intelligence', alias: 'AI ML' },
-      { name: 'Soft Skills', alias: 'SS' }
+      { name: 'Soft Skills', alias: 'SS' },
+      { name: 'Universal Human Values & Professional Ethics', alias: 'UHVPE UHV Ethics' }
     ];
 
     function getAllResources() {

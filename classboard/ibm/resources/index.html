@@ -485,6 +485,7 @@
     .resource-card[data-subject-color="ai"] { --resource-accent: #d94b55; }
     .resource-card[data-subject-color="java"] { --resource-accent: #d77a15; }
     .resource-card[data-subject-color="com"] { --resource-accent: #ad7a00; }
+    .resource-card[data-subject-color="uhvpe"] { --resource-accent: #0e9aa7; }
     .resource-card[data-subject-color="default"] { --resource-accent: var(--blue); }
 
     /* Row 1: Top (tag on left, kind on right) */
@@ -1168,6 +1169,7 @@
         if (/artificial intelligence|machine learning|\bml\b|\bai\b/i.test(name)) return 'ai';
         if (/java/i.test(name)) return 'java';
         if (/computer organisation|computer organization|\bcom\b|data structures|\bdsc\b/i.test(name)) return 'com';
+        if (/universal human values|professional ethics|\buhvpe\b|\buhv\b/i.test(name)) return 'uhvpe';
         return 'default';
       }
 

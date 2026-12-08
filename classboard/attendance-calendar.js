@@ -22,7 +22,8 @@
     { name: 'Mentoring-III', short: 'MEN' },
     { name: 'Data Structures using C++', short: 'DSC++' },
     { name: 'Machine Learning', short: 'ML' },
-    { name: 'Object Oriented Programming using Java', short: 'JAVA' }
+    { name: 'Object Oriented Programming using Java', short: 'JAVA' },
+    { name: 'Universal Human Values & Professional Ethics', short: 'UHVPE' }
   ];
   const times = {
     first: ['08:30', '09:20'], second: ['09:20', '10:10'], third: ['10:20', '11:10'],
