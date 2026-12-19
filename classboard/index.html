@@ -4564,6 +4564,38 @@
       font-size: 10px; font-weight: 600;
       color: rgba(224, 242, 254, 0.85); letter-spacing: 0.02em;
     }
+    #authGate .docspace-link {
+      display: inline-flex; align-items: center; gap: 8px; flex: none;
+      padding: 7px 12px; border-radius: 999px;
+      border: 1px solid #ffffff66; background: #ffffff18;
+      color: white; font-size: 13px; font-weight: 700; text-decoration: none;
+      box-shadow: inset 0 1px 0 #ffffff26;
+    }
+    #authGate .docspace-track {
+      display: flex; width: 32px; height: 18px; align-items: center;
+      border-radius: 999px; background: #103f75;
+    }
+    #authGate .docspace-track::before {
+      content: ""; width: 14px; height: 14px; margin-left: 2px;
+      border-radius: 50%; background: white;
+    }
+    #authGate .docspace-link:is(:hover, :focus-visible, :active) .docspace-track::before {
+      transform: translateX(14px); background: #8fffe1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #authGate .docspace-track::before { transition: transform .2s ease, background .2s ease; }
+    }
+    @media (min-width: 861px) and (max-width: 1080px) {
+      #authGate .landing-links { gap: 6px; }
+      #authGate .landing-links a:not(.btn) { padding-inline: 5px; }
+    }
+    @media (max-width: 520px) {
+      #authGate .docspace-link { font-size: 12px; padding: 7px; gap: 5px; }
+      #authGate .landing-brand .brand-subtitle { display: none; }
+    }
+    @media (max-width: 365px) {
+      #authGate .landing-brand .brand-text { display: none; }
+    }
     #authGate .landing-links {
       display: flex; align-items: center; gap: clamp(8px, 1.4vw, 18px);
       font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.88);
@@ -5428,6 +5460,9 @@
             <span class="brand-subtitle">INTEL &amp; IBM CLASS PORTAL</span>
           </div>
         </a>
+        <a class="docspace-link" href="https://docspace1.netlify.app/" aria-label="Switch to docSpace">
+          <span class="docspace-track" aria-hidden="true"></span>docSpace
+        </a>
         <nav class="landing-links" aria-label="Primary">
           <a href="#preview">Preview</a>
           <a href="#planner">Planner</a>
@@ -5451,7 +5486,6 @@
               <div class="cta-group">
                 <a href="#planner" class="btn btn-primary">Try the planner</a>
                 <a href="#preview" class="btn btn-ghost">See what’s inside</a>
-                <a href="https://docspace1.netlify.app/" class="btn btn-ghost">Switch to docSpace <span aria-hidden="true">&nearr;</span></a>
               </div>
               <a href="./ibm/resources/" class="hero-public-callout">
                 <span class="hero-public-badge">OPEN ACCESS</span>
