@@ -4546,6 +4546,12 @@
       display: flex; align-items: center; justify-content: space-between;
       height: 68px; gap: 16px;
     }
+    #authGate .brand-switcher {
+      display: inline-flex; align-items: center; gap: 14px; min-width: 0;
+    }
+    #authGate .brand-divider {
+      width: 1px; height: 24px; background: rgba(255, 255, 255, 0.24); flex-shrink: 0;
+    }
     #authGate .landing-brand {
       display: inline-flex; align-items: center; gap: 10px;
       text-decoration: none; color: #ffffff;
@@ -4566,31 +4572,59 @@
     }
     #authGate .docspace-link {
       display: inline-flex; align-items: center; gap: 8px; flex: none;
-      padding: 7px 12px; border-radius: 999px;
-      border: 1px solid #ffffff66; background: #ffffff18;
-      color: white; font-size: 13px; font-weight: 700; text-decoration: none;
-      box-shadow: inset 0 1px 0 #ffffff26;
+      min-height: 34px; padding: 5px 13px 5px 7px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34); background: rgba(255, 255, 255, 0.12);
+      color: #ffffff; font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 12px rgba(6, 47, 92, 0.18);
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    #authGate .docspace-link:is(:hover, :focus-visible) {
+      background: rgba(85, 199, 255, 0.16);
+      border-color: rgba(85, 199, 255, 0.65);
+      transform: translateY(-1px);
     }
     #authGate .docspace-track {
-      display: flex; width: 32px; height: 18px; align-items: center;
-      border-radius: 999px; background: #103f75;
+      position: relative; display: inline-flex; align-items: center; flex-shrink: 0;
+      width: 36px; height: 20px; border-radius: 999px;
+      background: rgba(8, 38, 78, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+      transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
     #authGate .docspace-track::before {
-      content: ""; width: 14px; height: 14px; margin-left: 2px;
-      border-radius: 50%; background: white;
+      content: ""; position: absolute; top: 50%; left: 2px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      transform: translate(0, -50%);
+    }
+    #authGate .docspace-link:is(:hover, :focus-visible, :active) .docspace-track {
+      background: #168BFF;
+      border-color: #7dd3fc;
+      box-shadow: 0 0 10px rgba(85, 199, 255, 0.45);
     }
     #authGate .docspace-link:is(:hover, :focus-visible, :active) .docspace-track::before {
-      transform: translateX(14px); background: #8fffe1;
+      transform: translate(16px, -50%); background: #ffffff;
     }
     @media (prefers-reduced-motion: no-preference) {
       #authGate .docspace-track::before { transition: transform .2s ease, background .2s ease; }
     }
     @media (min-width: 861px) and (max-width: 1080px) {
-      #authGate .landing-links { gap: 6px; }
-      #authGate .landing-links a:not(.btn) { padding-inline: 5px; }
+      #authGate .docspace-link { font-size: 13.5px; min-height: 32px; padding: 4px 11px 4px 6px; gap: 7px; }
+      #authGate .landing-links { gap: 4px; font-size: 13px; }
+      #authGate .landing-links a:not(.btn) { padding-inline: 8px; }
     }
     @media (max-width: 520px) {
-      #authGate .docspace-link { font-size: 12px; padding: 7px; gap: 5px; }
+      #authGate .brand-switcher { gap: 8px; }
+      #authGate .brand-divider { height: 20px; }
+      #authGate .docspace-link { font-size: 13px; min-height: 30px; padding: 4px 10px 4px 5px; gap: 6px; }
+      #authGate .docspace-track { width: 32px; height: 18px; }
+      #authGate .docspace-track::before { left: 2px; width: 12px; height: 12px; }
+      #authGate .docspace-link:is(:hover, :focus-visible, :active) .docspace-track::before {
+        transform: translate(14px, -50%);
+      }
       #authGate .landing-brand .brand-subtitle { display: none; }
     }
     @media (max-width: 365px) {
@@ -5453,16 +5487,19 @@
   <div id="authGate" class="landing-gate">
     <header class="landing-nav">
       <div class="wrap nav-in">
-        <a href="#top" class="landing-brand" aria-label="ClassBoard home">
-          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvYXJkIiB4MT0iNyIgeTE9IjUiIHgyPSI0MiIgeTI9IjQ0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMxNjhCRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDc1NkEwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwYXBlciIgeDE9IjE0IiB5MT0iMTEiIHgyPSIzNiIgeTI9IjM3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNGRkZGRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRENFRUZGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMTMgMy41aDIyQTkuNSA5LjUgMCAwIDEgNDQuNSAxM3YyMmE5LjUgOS41IDAgMCAxLTkuNSA5LjVIMTNBOS41IDkuNSAwIDAgMSAzLjUgMzVWMTNBOS41IDkuNSAwIDAgMSAxMyAzLjVaIiBmaWxsPSJ1cmwoI2JvYXJkKSIvPgogIDxwYXRoIGQ9Ik0xMy4xIDE2LjJjMC0zLjIgMi42LTUuOCA1LjgtNS44aDE2LjN2MjEuMUgxOC45YTUuOCA1LjggMCAwIDAtNS44IDUuOFYxNi4yWiIgZmlsbD0idXJsKCNwYXBlcikiLz4KICA8cGF0aCBkPSJNMTMuMSAzNy4zYTUuOCA1LjggMCAwIDEgNS44LTUuOGgxNi4zIiBzdHJva2U9IiNCOERCRkYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTkuMiAxNy4zaDEwLjZNMTkuMiAyMS44aDcuMiIgc3Ryb2tlPSIjMTY4QkZGIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0ibTI4LjEgMjYuMyAyLjYgMi42IDUtNi4xIiBzdHJva2U9IiNGRkNFNTYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMzguMyA4IC44IDIuMiAyLjIuOC0yLjIuOC0uOCAyLjItLjgtMi4yLTIuMi0uOCAyLjItLjguOC0yLjJaIiBmaWxsPSIjRkZFMTdBIi8+Cjwvc3ZnPgo=" alt="ClassBoard" class="landing-brand-logo" />
-          <div class="brand-text">
-            <span class="brand-title">ClassBoard</span>
-            <span class="brand-subtitle">INTEL &amp; IBM CLASS PORTAL</span>
-          </div>
-        </a>
-        <a class="docspace-link" href="https://docspace1.netlify.app/" aria-label="Switch to docSpace">
-          <span class="docspace-track" aria-hidden="true"></span>docSpace
-        </a>
+        <div class="brand-switcher">
+          <a href="#top" class="landing-brand" aria-label="ClassBoard home">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJvYXJkIiB4MT0iNyIgeTE9IjUiIHgyPSI0MiIgeTI9IjQ0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMxNjhCRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDc1NkEwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwYXBlciIgeDE9IjE0IiB5MT0iMTEiIHgyPSIzNiIgeTI9IjM3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNGRkZGRkYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRENFRUZGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMTMgMy41aDIyQTkuNSA5LjUgMCAwIDEgNDQuNSAxM3YyMmE5LjUgOS41IDAgMCAxLTkuNSA5LjVIMTNBOS41IDkuNSAwIDAgMSAzLjUgMzVWMTNBOS41IDkuNSAwIDAgMSAxMyAzLjVaIiBmaWxsPSJ1cmwoI2JvYXJkKSIvPgogIDxwYXRoIGQ9Ik0xMy4xIDE2LjJjMC0zLjIgMi42LTUuOCA1LjgtNS44aDE2LjN2MjEuMUgxOC45YTUuOCA1LjggMCAwIDAtNS44IDUuOFYxNi4yWiIgZmlsbD0idXJsKCNwYXBlcikiLz4KICA8cGF0aCBkPSJNMTMuMSAzNy4zYTUuOCA1LjggMCAwIDEgNS44LTUuOGgxNi4zIiBzdHJva2U9IiNCOERCRkYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTkuMiAxNy4zaDEwLjZNMTkuMiAyMS44aDcuMiIgc3Ryb2tlPSIjMTY4QkZGIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0ibTI4LjEgMjYuMyAyLjYgMi42IDUtNi4xIiBzdHJva2U9IiNGRkNFNTYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMzguMyA4IC44IDIuMiAyLjIuOC0yLjIuOC0uOCAyLjItLjgtMi4yLTIuMi0uOCAyLjItLjguOC0yLjJaIiBmaWxsPSIjRkZFMTdBIi8+Cjwvc3ZnPgo=" alt="ClassBoard" class="landing-brand-logo" />
+            <div class="brand-text">
+              <span class="brand-title">ClassBoard</span>
+              <span class="brand-subtitle">INTEL &amp; IBM CLASS PORTAL</span>
+            </div>
+          </a>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <a class="docspace-link" href="https://docspace1.netlify.app/" aria-label="Switch to docSpace">
+            <span class="docspace-track" aria-hidden="true"></span>docSpace
+          </a>
+        </div>
         <nav class="landing-links" aria-label="Primary">
           <a href="#preview">Preview</a>
           <a href="#planner">Planner</a>
