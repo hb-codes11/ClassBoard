@@ -1244,7 +1244,10 @@
 
     const ibmViews = dashboardData?.ibm_resources_analytics?.pageviews || 0;
     const items = (topPages && topPages.length >= 3)
-      ? topPages.slice(0, 5).map((p) => ({ title: p.page_title, views: p.view_count }))
+      ? topPages.slice(0, 5).map((p) => ({
+          title: p.page_title || p.page || 'Unknown page',
+          views: Number(p.view_count ?? p.views) || 0
+        }))
       : defaultPages;
 
     if (ibmViews > 0 && !items.some((p) => p.title && p.title.includes('IBM Resources'))) {
@@ -1273,12 +1276,18 @@
     ];
 
     let cohorts = defaultCohorts;
-    if (classList && classList.length >= 2) {
-      const totalViews = classList.reduce((acc, c) => acc + (c.valid_pageviews || 0), 0) || 1;
-      cohorts = classList.slice(0, 4).map((c) => ({
-        name: c.class_code || c.class_name,
-        pct: Math.round(((c.valid_pageviews || 0) / totalViews) * 1000) / 10
-      }));
+    if (classList && classList.length >= 1) {
+      const totalViews = classList.reduce((acc, c) => acc + (Number(c.valid_pageviews ?? c.active_users) || 0), 0) || 1;
+      cohorts = classList.slice(0, 5).map((c) => {
+        const val = Number(c.valid_pageviews ?? c.active_users) || 0;
+        const pct = c.percentage != null
+          ? Number(c.percentage)
+          : Math.round((val / totalViews) * 1000) / 10;
+        return {
+          name: c.cohort || c.class_code || c.class_name || 'General',
+          pct: Number.isFinite(pct) ? pct : 0
+        };
+      });
     }
 
     list.innerHTML = cohorts.map((c) => `
