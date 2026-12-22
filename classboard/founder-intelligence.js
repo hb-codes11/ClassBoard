@@ -462,18 +462,20 @@
 
         <!-- SECTION 3: The 4 Panels Row (Exact Mockup Match) -->
         <div class="founder-four-panels-row">
-          <!-- Panel 1: Traffic & Retention Trend Chart -->
+          <!-- Panel 1: Traffic & Retention Trend Chart (Classic Bar Design) -->
           <div class="founder-panel-box" id="founderPanelTrend">
             <div class="founder-panel-top">
               <span class="founder-panel-title">Traffic &amp; Retention Trend</span>
-              <div class="founder-trend-legend">
-                <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#006BFF;"></span> Active Students</span>
-                <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;"></span> Valid Pageviews</span>
-                <span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#a855f7;"></span> Sessions</span>
-              </div>
+              <span style="font-size:0.72rem;font-weight:600;color:#64748b;" id="founderTrendSubtitle">Daily Pageviews</span>
             </div>
-            <div id="founderTrendChartWrapper" style="width:100%;height:155px;">
-              <svg class="founder-trend-chart-svg" id="founderMultiLineChart" viewBox="0 0 440 155"></svg>
+            <div class="founder-trend-container">
+              <div class="founder-trend-bars" id="founderTrendBars">
+                <div style="margin:auto;color:#94a3b8;font-size:0.8rem;">Loading trend…</div>
+              </div>
+              <div class="founder-trend-legend">
+                <span><span class="founder-legend-dot" style="background:#006BFF;"></span>Valid Pageviews</span>
+                <span><span class="founder-legend-dot" style="background:#0284c7;"></span>Active Students</span>
+              </div>
             </div>
           </div>
 
@@ -818,7 +820,7 @@
             <div class="founder-card" style="padding:16px;">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
                 <div style="font-size:0.92rem;font-weight:700;color:#0f172a;">Activity Timeline</div>
-                <div style="display:flex;gap:4px;" id="drawerTimelineFilters">
+                <div style="display:flex;gap:4px;flex-wrap:wrap;" id="drawerTimelineFilters">
                   <button class="founder-filter-pill active" data-timeline-filter="all" type="button" style="padding:4px 8px;font-size:0.75rem;">All</button>
                   <button class="founder-filter-pill" data-timeline-filter="login" type="button" style="padding:4px 8px;font-size:0.75rem;">🔑 Logins</button>
                   <button class="founder-filter-pill" data-timeline-filter="page_view" type="button" style="padding:4px 8px;font-size:0.75rem;">📄 Pages</button>
@@ -1026,8 +1028,8 @@
       });
     }
 
-    // Initial render of mockup chart
-    renderMultiLineTrend([]);
+    // Initial render of trend bars
+    renderTrafficTrend([]);
   }
 
   // Load Metrics from Database
@@ -1153,7 +1155,7 @@
     if (el('kpiIbmMonetizable')) el('kpiIbmMonetizable').textContent = (ibm.monetizable_pageviews || 0).toLocaleString('en-IN');
 
     // 5. The 4 Panels
-    renderMultiLineTrend(dashboardData?.traffic_retention_trend || []);
+    renderTrafficTrend(dashboardData?.traffic_retention_trend || []);
     renderTopPagesList(dashboardData?.top_pages || []);
     renderCohortUsage(dashboardData?.class_usage || []);
 
@@ -1182,121 +1184,49 @@
     if (el('kpiOnlineUsers')) el('kpiOnlineUsers').textContent = String(onlineCount);
   }
 
-  // Multi-line SVG Trend Chart (Exact Match to Mockup)
-  function renderMultiLineTrend(trendList) {
-    const svg = document.getElementById('founderMultiLineChart');
-    if (!svg) return;
+  // Classic Traffic & Retention Bar Chart
+  function renderTrafficTrend(trendList) {
+    const container = document.getElementById('founderTrendBars');
+    if (!container) return;
 
-    const data = Array.isArray(trendList) ? trendList : [];
-    if (!data.length) {
-      svg.innerHTML = '<text x="220" y="78" text-anchor="middle" font-size="11" fill="#94a3b8">No traffic data available</text>';
+    const rawList = Array.isArray(trendList) ? trendList : [];
+    if (!rawList.length) {
+      container.innerHTML = `<div style="margin:auto;color:#94a3b8;font-size:0.8rem;">No trend records for this window.</div>`;
       return;
     }
-    const count = (value) => Math.max(0, Number(value) || 0);
-    const getViewsVal = (d) => count(d.valid_pageviews ?? d.pageviews);
-    const getThirdVal = (d) => count(d.sessions ?? d.landing_visitors);
-    const getStudentsVal = (d) => count(d.active_students);
 
-    // Sync 3rd legend label with actual SQL payload (sessions vs landing_visitors)
-    const legendEl = document.querySelector('#founderPanelTrend .founder-trend-legend');
-    if (legendEl) {
-      const thirdLabel = data.some((d) => d.sessions != null) ? 'Sessions' : 'Landing Visitors';
-      const spans = legendEl.querySelectorAll('span');
-      const thirdSpan = spans[spans.length - 1];
-      if (thirdSpan && thirdSpan.childNodes.length) {
-        const dot = thirdSpan.querySelector('span');
-        thirdSpan.textContent = ` ${thirdLabel}`;
-        if (dot) thirdSpan.prepend(dot);
-      }
-    }
+    // Keep up to the most recent 14 days so bars stay crisp and readable
+    const items = rawList.length > 14 ? rawList.slice(-14) : rawList;
+    const getViews = (d) => Math.max(0, Number(d.valid_pageviews ?? d.pageviews) || 0);
+    const maxViews = Math.max(...items.map(getViews), 10);
 
-    const width = 440;
-    const height = 155;
-    const padLeft = 40;
-    const padRight = 14;
-    const padTop = 14;
-    const padBottom = 24;
-    const printWidth = width - padLeft - padRight;
-    const printHeight = height - padTop - padBottom;
-    const highest = Math.max(...data.flatMap((d) => [getViewsVal(d), getThirdVal(d), getStudentsVal(d)]));
-    const rawStep = Math.max(1, highest / 4);
-    const magnitude = 10 ** Math.floor(Math.log10(rawStep));
-    const step = [1, 2, 5, 10].map((n) => n * magnitude).find((n) => n >= rawStep);
-    const maxVal = Math.max(step * 4, Math.ceil(highest / step) * step);
+    container.innerHTML = items.map((item) => {
+      const views = getViews(item);
+      const students = Math.max(0, Number(item.active_students) || 0);
+      const extra = Math.max(0, Number(item.sessions ?? item.landing_visitors) || 0);
+      const extraLabel = item.sessions != null ? 'sessions' : 'landing visitors';
+      const heightPercent = views > 0 ? Math.max(10, Math.round((views / maxViews) * 100)) : 4;
 
-    const getX = (i) => padLeft + (data.length === 1 ? 0.5 : i / (data.length - 1)) * printWidth;
-    const getY = (val) => padTop + printHeight - (Math.min(val, maxVal) / maxVal) * printHeight;
+      const rawDate = String(item.date || item.day_name || item.day_label || '');
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(rawDate);
+      const shortDate = match
+        ? `${Number(match[3])} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(match[2]) - 1] || ''}`
+        : rawDate;
+      const dayLabel = (items.length <= 7 && (item.day_label || item.day_name))
+        ? String(item.day_label || item.day_name)
+        : shortDate;
+      const safeLabel = dayLabel.replace(/[&<>"']/g, '');
 
-    const viewsPoints = data.map((d, i) => ({ x: getX(i), y: getY(getViewsVal(d)) }));
-    const sessPoints = data.map((d, i) => ({ x: getX(i), y: getY(getThirdVal(d)) }));
-    const studPoints = data.map((d, i) => ({ x: getX(i), y: getY(getStudentsVal(d)) }));
-
-    const makeSmoothPath = (pts) => {
-      if (!pts.length) return '';
-      if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
-      let path = `M ${pts[0].x} ${pts[0].y}`;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const xc = (pts[i].x + pts[i + 1].x) / 2;
-        const yc = (pts[i].y + pts[i + 1].y) / 2;
-        path += ` Q ${pts[i].x} ${pts[i].y}, ${xc} ${yc}`;
-      }
-      path += ` T ${pts[pts.length - 1].x} ${pts[pts.length - 1].y}`;
-      return path;
-    };
-
-    const viewsPath = makeSmoothPath(viewsPoints);
-    const sessPath = makeSmoothPath(sessPoints);
-    const studPath = makeSmoothPath(studPoints);
-
-    const viewsArea = `${viewsPath} L ${viewsPoints[viewsPoints.length - 1].x} ${padTop + printHeight} L ${viewsPoints[0].x} ${padTop + printHeight} Z`;
-
-    const yGridValues = Array.from({ length: Math.round(maxVal / step) + 1 }, (_, i) => maxVal - i * step);
-    const gridLines = yGridValues.map((v) => {
-      const y = getY(v);
-      const label = v.toLocaleString('en-IN');
       return `
-        <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#f1f5f9" stroke-dasharray="2,2" stroke-width="1" />
-        <text x="${padLeft - 6}" y="${y + 3}" text-anchor="end" font-size="8.5" fill="#94a3b8" font-family="sans-serif">${label}</text>
+        <div class="founder-trend-col" title="${item.display_date || shortDate || rawDate}: ${views.toLocaleString('en-IN')} views, ${students} active students, ${extra} ${extraLabel}">
+          <span class="founder-trend-val">${views >= 1000 ? `${(views / 1000).toFixed(1)}k` : views}</span>
+          <div class="founder-trend-bar-track">
+            <div class="founder-trend-bar-fill" style="height:${heightPercent}%;"></div>
+          </div>
+          <span class="founder-trend-label">${safeLabel}</span>
+        </div>
       `;
     }).join('');
-
-    const maxLabels = 7;
-    const labelStep = data.length > maxLabels ? Math.ceil((data.length - 1) / (maxLabels - 1)) : 1;
-    const xLabels = data.map((d, i) => {
-      if (data.length > maxLabels && i !== 0 && i !== data.length - 1 && i % labelStep !== 0) return '';
-      if (data.length > maxLabels && i !== data.length - 1 && (data.length - 1 - i) < Math.ceil(labelStep / 2)) return '';
-      const x = getX(i);
-      const rawDate = String(d.date || d.day_name || d.day_label || '');
-      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(rawDate);
-      const name = match ? `${Number(match[3])} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(match[2]) - 1] || ''}` : rawDate;
-      const label = name.replace(/[&<>"']/g, '');
-      return `<text x="${x}" y="${height - 6}" text-anchor="middle" font-size="8.5" fill="#94a3b8" font-family="sans-serif">${label}</text>`;
-    }).join('');
-
-    const makeDots = (pts, color) => pts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="3" fill="${color}" stroke="#ffffff" stroke-width="1.5" />`).join('');
-
-    svg.innerHTML = `
-      <defs>
-        <linearGradient id="viewsAreaGradMockup" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
-          <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
-        </linearGradient>
-        <clipPath id="founderTrendPlotClip">
-          <rect x="${padLeft - 4}" y="${padTop - 4}" width="${printWidth + 8}" height="${printHeight + 6}" />
-        </clipPath>
-      </defs>
-      ${gridLines}
-      ${xLabels}
-      <g clip-path="url(#founderTrendPlotClip)">
-        <path d="${viewsArea}" fill="url(#viewsAreaGradMockup)" />
-        <path d="${viewsPath}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
-        <path d="${sessPath}" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" />
-        <path d="${studPath}" fill="none" stroke="#006BFF" stroke-width="2.5" stroke-linecap="round" />
-        ${makeDots(viewsPoints, '#10b981')}
-        ${makeDots(sessPoints, '#a855f7')}
-        ${makeDots(studPoints, '#006BFF')}
-      </g>
-    `;
   }
 
   // Top Pages Numbered List (Exact Match to Mockup)

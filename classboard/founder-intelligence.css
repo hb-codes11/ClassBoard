@@ -593,12 +593,23 @@
 
 .founder-drawer-body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.founder-drawer-body > * {
+  flex-shrink: 0;
+}
+
+.founder-drawer .founder-card {
+  overflow: visible !important;
+  transform: none !important;
+  border-radius: 14px !important;
 }
 
 .founder-dossier-grid {
@@ -1113,6 +1124,14 @@
   font-size: 0.7rem;
   font-weight: 700;
   color: #0f172a;
+}
+
+[data-theme="dark"] .founder-trend-bar-track {
+  background: #11223e;
+}
+
+[data-theme="dark"] .founder-trend-val {
+  color: #eaf4ff;
 }
 
 .founder-trend-legend {
