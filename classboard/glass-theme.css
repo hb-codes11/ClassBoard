@@ -850,7 +850,183 @@ dialog.guide-lightbox,
   border-color: rgba(148, 195, 255, 0.2) !important;
 }
 
-/* ===== 2.5. MODERN GLASS FILE / RESOURCE CARDS (#page-resources) ===== */
+/* ===== 2.5. MODERN GLASS FILE / RESOURCE CARDS (#page-resources & Home #homeResourceGrid) ===== */
+#homeResourceGrid {
+  gap: 14px !important;
+  padding: 0 18px 18px !important;
+}
+
+#homeResourceGrid > .home-resource-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  padding: 16px 16px 14px !important;
+  border-radius: 20px !important;
+  min-height: 158px !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 248, 255, 0.8) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 10px 26px -14px rgba(10, 62, 130, 0.14), inset 0 1px 0 #ffffff !important;
+}
+
+#homeResourceGrid > .home-resource-card:hover {
+  background: #ffffff !important;
+  border-color: color-mix(in srgb, var(--resource-accent, #168BFF) 48%, #ffffff) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--resource-accent, #168BFF) 24%, transparent), inset 0 1px 0 #ffffff !important;
+}
+
+#homeResourceGrid > .home-resource-card .file-icon {
+  align-self: flex-start !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in srgb, var(--resource-accent, #168BFF) 24%, transparent) !important;
+  background: color-mix(in srgb, var(--resource-accent, #168BFF) 11%, rgba(255, 255, 255, 0.9)) !important;
+  color: var(--resource-accent, #0A74E6) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.2 !important;
+}
+
+#homeResourceGrid > .home-resource-card .list-main {
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+#homeResourceGrid > .home-resource-card .resource-title {
+  font-family: 'Bricolage Grotesque', 'Figtree', sans-serif !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.32 !important;
+  color: #0f2540 !important;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+#homeResourceGrid > .home-resource-card .resource-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin-top: auto !important;
+}
+
+#homeResourceGrid > .home-resource-card .resource-meta-line {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #5b7089 !important;
+}
+
+#homeResourceGrid > .home-resource-card .resource-subject {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--resource-accent, #168BFF) 11%, rgba(255, 255, 255, 0.85)) !important;
+  border: 1px solid color-mix(in srgb, var(--resource-accent, #168BFF) 18%, transparent) !important;
+  color: var(--resource-accent, #0A74E6) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#homeResourceGrid > .home-resource-card .resource-meta-separator {
+  display: none !important;
+}
+
+#homeResourceGrid > .home-resource-card .resource-added-date {
+  font-size: 11.5px !important;
+  font-weight: 550 !important;
+  color: #64748b !important;
+}
+
+#homeResourceGrid > .home-resource-card .resource-actions {
+  width: 100% !important;
+  margin: 0 !important;
+  padding-top: 11px !important;
+  border-top: 1px solid rgba(148, 179, 214, 0.28);
+  justify-content: flex-end !important;
+  gap: 6px !important;
+}
+
+#homeResourceGrid > .home-resource-card .resource-preview-button {
+  height: 32px !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(186, 210, 238, 0.9) !important;
+  color: #17283d !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  margin-right: auto;
+}
+
+#homeResourceGrid > .home-resource-card .resource-preview-button:hover {
+  background: var(--resource-accent, #0A74E6) !important;
+  border-color: var(--resource-accent, #0A74E6) !important;
+  color: #ffffff !important;
+}
+
+#homeResourceGrid > .home-resource-card .resource-download-button {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(186, 210, 238, 0.85) !important;
+  color: #475d78 !important;
+}
+
+#homeResourceGrid > .home-resource-card .resource-download-button:hover {
+  background: color-mix(in srgb, var(--resource-accent, #168BFF) 12%, #ffffff) !important;
+  border-color: color-mix(in srgb, var(--resource-accent, #168BFF) 45%, transparent) !important;
+  color: var(--resource-accent, #0A74E6) !important;
+}
+
+[data-theme="dark"] #homeResourceGrid > .home-resource-card {
+  background: linear-gradient(155deg, rgba(19, 38, 68, 0.84) 0%, rgba(12, 25, 48, 0.74) 100%) !important;
+  border: 1.5px solid rgba(148, 195, 255, 0.16) !important;
+}
+
+[data-theme="dark"] #homeResourceGrid > .home-resource-card .resource-title {
+  color: #eef5ff !important;
+}
+
+[data-theme="dark"] #homeResourceGrid > .home-resource-card .resource-actions {
+  border-top-color: rgba(148, 195, 255, 0.14);
+}
+
+[data-theme="dark"] #homeResourceGrid > .home-resource-card .resource-preview-button,
+[data-theme="dark"] #homeResourceGrid > .home-resource-card .resource-download-button {
+  background: rgba(20, 38, 68, 0.85) !important;
+  border-color: rgba(148, 195, 255, 0.2) !important;
+  color: #d6e6fa !important;
+}
+
+[data-theme="dark"] #homeResourceGrid > .home-resource-card .file-icon,
+[data-theme="dark"] #homeResourceGrid > .home-resource-card .resource-subject {
+  background: color-mix(in srgb, var(--resource-accent, #60a5fa) 16%, rgba(12, 26, 48, 0.75)) !important;
+  border-color: color-mix(in srgb, var(--resource-accent, #60a5fa) 28%, transparent) !important;
+}
+
 #page-resources .resource-grid {
   gap: 16px !important;
   margin-top: 14px !important;
@@ -1089,6 +1265,83 @@ dialog.guide-lightbox,
 }
 
 /* ===== 3. PUBLIC PAGES (ABOUT, PRIVACY, TERMS, CONTACT, IBM RESOURCES, RESET) ===== */
+
+/* Shared pastel circular icon badges (Home, About, Contact) */
+.cb-icon-green {
+  background: linear-gradient(145deg, #edf9df 0%, #daf1c0 100%) !important;
+  color: #65a30d !important;
+}
+.cb-icon-blue {
+  background: linear-gradient(145deg, #e8f3ff 0%, #d2e7ff 100%) !important;
+  color: #168BFF !important;
+}
+.cb-icon-pink {
+  background: linear-gradient(145deg, #fcebf7 0%, #f8d4ee 100%) !important;
+  color: #db4ea2 !important;
+}
+.cb-icon-amber {
+  background: linear-gradient(145deg, #fff2df 0%, #ffe1ba 100%) !important;
+  color: #e68a24 !important;
+}
+
+.stat-card .stat-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke: none !important;
+  fill: none !important;
+}
+
+.home-panel-link-with-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0;
+}
+
+.panel-title-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.panel-title-badge svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.home-panel-link-with-icon:hover .panel-title-badge {
+  transform: scale(1.06);
+}
+
+.feature-box .feature-icon svg,
+.contact-card .contact-card-icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+[data-theme="dark"] .cb-icon-green {
+  background: rgba(101, 163, 13, 0.22) !important;
+  color: #a3e635 !important;
+}
+[data-theme="dark"] .cb-icon-blue {
+  background: rgba(22, 139, 255, 0.22) !important;
+  color: #7db8ff !important;
+}
+[data-theme="dark"] .cb-icon-pink {
+  background: rgba(219, 78, 162, 0.22) !important;
+  color: #f472b6 !important;
+}
+[data-theme="dark"] .cb-icon-amber {
+  background: rgba(230, 138, 36, 0.22) !important;
+  color: #fbbf24 !important;
+}
 .legal-card,
 .public-banner-card,
 .catalog-panel {
