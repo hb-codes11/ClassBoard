@@ -633,14 +633,74 @@
 
 .founder-timeline-item {
   position: relative;
-  padding-left: 22px;
-  padding-bottom: 14px;
-  border-left: 2px solid #e2e8f0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
 }
 
-.founder-timeline-item:last-child {
-  border-left-color: transparent;
-  padding-bottom: 0;
+.founder-timeline-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.founder-timeline-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.founder-timeline-desc {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.founder-timeline-page {
+  font-family: monospace;
+  background: #e2e8f0;
+  color: #334155;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+}
+
+[data-theme="dark"] .founder-timeline-item {
+  background: #11223e;
+  border-color: #1f3556;
+}
+
+[data-theme="dark"] .founder-timeline-icon {
+  background: #0c1a30;
+  border-color: #1f3556;
+}
+
+[data-theme="dark"] .founder-timeline-desc,
+[data-theme="dark"] #drawerUserName {
+  color: #eaf4ff !important;
+}
+
+[data-theme="dark"] .founder-timeline-page {
+  background: #1e3a5f;
+  color: #cbd5e1;
+}
+
+@media (max-width: 480px) {
+  .founder-dossier-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .founder-timeline-dot {

@@ -722,7 +722,7 @@
             <button class="founder-drawer-close" id="founderDrawerClose" type="button" aria-label="Close dossier">✕</button>
           </div>
 
-          <div class="founder-drawer-content" style="padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px;">
+          <div class="founder-drawer-body" style="padding:20px;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;">
             <!-- 8 Key Summary Cards -->
             <div class="founder-dossier-grid">
               <div class="founder-dossier-card">
@@ -942,18 +942,26 @@
 
     // Wire Drawer Close
     const drawerBackdrop = document.getElementById('founderDrawerBackdrop');
+    if (drawerBackdrop) {
+      document.querySelectorAll('body > #founderDrawerBackdrop').forEach((stale) => {
+        if (stale !== drawerBackdrop) stale.remove();
+      });
+      document.body.appendChild(drawerBackdrop);
+    }
     const drawerCloseBtn = document.getElementById('founderDrawerClose');
     const closeDrawer = () => {
+      if (!drawerBackdrop) return;
       drawerBackdrop.classList.remove('open');
       drawerBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
       activeDetailUserId = null;
     };
-    drawerCloseBtn.addEventListener('click', closeDrawer);
-    drawerBackdrop.addEventListener('click', (e) => {
+    drawerCloseBtn?.addEventListener('click', closeDrawer);
+    drawerBackdrop?.addEventListener('click', (e) => {
       if (e.target === drawerBackdrop) closeDrawer();
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawerBackdrop.classList.contains('open')) closeDrawer();
+      if (e.key === 'Escape' && drawerBackdrop?.classList.contains('open')) closeDrawer();
     });
 
     // Wire Drawer Timeline Filters
@@ -1026,7 +1034,9 @@
   async function loadMetrics() {
     if (!window.classboardSupabase?.rpc) return;
 
-    // Load both new 037 analytics and 034 legacy platform metrics concurrently
+    let ibmPageviewCount = null;
+
+    // Load both new 037/040 analytics and 034 legacy platform metrics concurrently
     await Promise.all([
       (async () => {
         try {
@@ -1056,14 +1066,18 @@
               .select('id', { count: 'exact', head: true })
               .eq('event_type', 'pageview');
             if (!error && typeof count === 'number') {
-              if (!dashboardData) dashboardData = {};
-              if (!dashboardData.ibm_resources_analytics) dashboardData.ibm_resources_analytics = {};
-              dashboardData.ibm_resources_analytics.pageviews = Math.max(dashboardData.ibm_resources_analytics.pageviews || 0, count);
+              ibmPageviewCount = count;
             }
           }
         } catch (_) {}
       })()
     ]);
+
+    if (typeof ibmPageviewCount === 'number') {
+      if (!dashboardData) dashboardData = {};
+      if (!dashboardData.ibm_resources_analytics) dashboardData.ibm_resources_analytics = {};
+      dashboardData.ibm_resources_analytics.pageviews = Math.max(dashboardData.ibm_resources_analytics.pageviews || 0, ibmPageviewCount);
+    }
 
     renderMetrics();
   }
@@ -1179,6 +1193,22 @@
       return;
     }
     const count = (value) => Math.max(0, Number(value) || 0);
+    const getViewsVal = (d) => count(d.valid_pageviews ?? d.pageviews);
+    const getThirdVal = (d) => count(d.sessions ?? d.landing_visitors);
+    const getStudentsVal = (d) => count(d.active_students);
+
+    // Sync 3rd legend label with actual SQL payload (sessions vs landing_visitors)
+    const legendEl = document.querySelector('#founderPanelTrend .founder-trend-legend');
+    if (legendEl) {
+      const thirdLabel = data.some((d) => d.sessions != null) ? 'Sessions' : 'Landing Visitors';
+      const spans = legendEl.querySelectorAll('span');
+      const thirdSpan = spans[spans.length - 1];
+      if (thirdSpan && thirdSpan.childNodes.length) {
+        const dot = thirdSpan.querySelector('span');
+        thirdSpan.textContent = ` ${thirdLabel}`;
+        if (dot) thirdSpan.prepend(dot);
+      }
+    }
 
     const width = 440;
     const height = 155;
@@ -1188,7 +1218,7 @@
     const padBottom = 24;
     const printWidth = width - padLeft - padRight;
     const printHeight = height - padTop - padBottom;
-    const highest = Math.max(...data.flatMap((d) => [count(d.valid_pageviews), count(d.sessions), count(d.active_students)]));
+    const highest = Math.max(...data.flatMap((d) => [getViewsVal(d), getThirdVal(d), getStudentsVal(d)]));
     const rawStep = Math.max(1, highest / 4);
     const magnitude = 10 ** Math.floor(Math.log10(rawStep));
     const step = [1, 2, 5, 10].map((n) => n * magnitude).find((n) => n >= rawStep);
@@ -1197,12 +1227,13 @@
     const getX = (i) => padLeft + (data.length === 1 ? 0.5 : i / (data.length - 1)) * printWidth;
     const getY = (val) => padTop + printHeight - (Math.min(val, maxVal) / maxVal) * printHeight;
 
-    const viewsPoints = data.map((d, i) => ({ x: getX(i), y: getY(count(d.valid_pageviews)) }));
-    const sessPoints = data.map((d, i) => ({ x: getX(i), y: getY(count(d.sessions)) }));
-    const studPoints = data.map((d, i) => ({ x: getX(i), y: getY(count(d.active_students)) }));
+    const viewsPoints = data.map((d, i) => ({ x: getX(i), y: getY(getViewsVal(d)) }));
+    const sessPoints = data.map((d, i) => ({ x: getX(i), y: getY(getThirdVal(d)) }));
+    const studPoints = data.map((d, i) => ({ x: getX(i), y: getY(getStudentsVal(d)) }));
 
     const makeSmoothPath = (pts) => {
       if (!pts.length) return '';
+      if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
       let path = `M ${pts[0].x} ${pts[0].y}`;
       for (let i = 0; i < pts.length - 1; i++) {
         const xc = (pts[i].x + pts[i + 1].x) / 2;
@@ -1229,9 +1260,13 @@
       `;
     }).join('');
 
+    const maxLabels = 7;
+    const labelStep = data.length > maxLabels ? Math.ceil((data.length - 1) / (maxLabels - 1)) : 1;
     const xLabels = data.map((d, i) => {
+      if (data.length > maxLabels && i !== 0 && i !== data.length - 1 && i % labelStep !== 0) return '';
+      if (data.length > maxLabels && i !== data.length - 1 && (data.length - 1 - i) < Math.ceil(labelStep / 2)) return '';
       const x = getX(i);
-      const rawDate = String(d.date || d.day_name || '');
+      const rawDate = String(d.date || d.day_name || d.day_label || '');
       const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(rawDate);
       const name = match ? `${Number(match[3])} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(match[2]) - 1] || ''}` : rawDate;
       const label = name.replace(/[&<>"']/g, '');
@@ -1246,16 +1281,21 @@
           <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
           <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
         </linearGradient>
+        <clipPath id="founderTrendPlotClip">
+          <rect x="${padLeft - 4}" y="${padTop - 4}" width="${printWidth + 8}" height="${printHeight + 6}" />
+        </clipPath>
       </defs>
       ${gridLines}
       ${xLabels}
-      <path d="${viewsArea}" fill="url(#viewsAreaGradMockup)" />
-      <path d="${viewsPath}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
-      <path d="${sessPath}" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" />
-      <path d="${studPath}" fill="none" stroke="#006BFF" stroke-width="2.5" stroke-linecap="round" />
-      ${makeDots(viewsPoints, '#10b981')}
-      ${makeDots(sessPoints, '#a855f7')}
-      ${makeDots(studPoints, '#006BFF')}
+      <g clip-path="url(#founderTrendPlotClip)">
+        <path d="${viewsArea}" fill="url(#viewsAreaGradMockup)" />
+        <path d="${viewsPath}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
+        <path d="${sessPath}" fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" />
+        <path d="${studPath}" fill="none" stroke="#006BFF" stroke-width="2.5" stroke-linecap="round" />
+        ${makeDots(viewsPoints, '#10b981')}
+        ${makeDots(sessPoints, '#a855f7')}
+        ${makeDots(studPoints, '#006BFF')}
+      </g>
     `;
   }
 
@@ -1452,8 +1492,10 @@
     if (!userId || !window.classboardSupabase?.rpc) return;
     activeDetailUserId = userId;
     const backdrop = document.getElementById('founderDrawerBackdrop');
+    if (!backdrop) return;
     backdrop.classList.add('open');
     backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
 
     const el = (id) => document.getElementById(id);
     el('drawerUserName').textContent = 'Loading dossier…';
@@ -1564,20 +1606,22 @@
       }
 
       list.innerHTML = data.events.map((ev) => {
+        const act = ev.action || ev.event_type || '';
         let icon = '⚡';
-        if (ev.event_type === 'login') icon = '🔑';
-        else if (ev.event_type === 'page_view') icon = '📄';
-        else if (ev.event_type === 'resource') icon = '📚';
-        else if (ev.event_type === 'attendance') icon = '📅';
+        if (act === 'login' || act === 'logout') icon = '🔑';
+        else if (act === 'page_view') icon = '📄';
+        else if (act === 'resource' || act === 'resource_view' || act === 'resource_download') icon = '📚';
+        else if (act === 'attendance') icon = '📅';
+        else if (act === 'update_create' || act === 'reminder_create' || act === 'class_logged') icon = '✍️';
 
         return `
           <div class="founder-timeline-item">
             <div class="founder-timeline-icon">${icon}</div>
             <div class="founder-timeline-meta">
-              <div class="founder-timeline-desc">${ev.description || ev.event_type}</div>
+              <div class="founder-timeline-desc">${ev.description || act || 'Activity'}</div>
               <div class="founder-timeline-time">
                 <span>${formatIST(ev.created_at)}</span>
-                ${ev.page ? `<span style="font-family:monospace;background:#f1f5f9;padding:1px 6px;border-radius:4px;">/${ev.page}</span>` : ''}
+                ${ev.page ? `<span class="founder-timeline-page">/${ev.page}</span>` : ''}
               </div>
             </div>
           </div>
