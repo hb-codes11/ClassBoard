@@ -164,13 +164,13 @@
       .founder-top-page-item { display: flex !important; align-items: center !important; justify-content: space-between !important; font-size: 0.82rem !important; }
       .founder-top-page-name { color: #1e293b !important; font-weight: 500 !important; display: flex !important; align-items: center !important; gap: 6px !important; max-width: 75% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
       .founder-top-page-count { font-weight: 700 !important; color: #0f172a !important; }
-      .founder-cohort-bars { display: flex !important; flex-direction: column !important; gap: 10px !important; }
-      .founder-cohort-row { display: flex !important; flex-direction: column !important; gap: 4px !important; }
-      .founder-cohort-info { display: flex !important; align-items: center !important; justify-content: space-between !important; font-size: 0.78rem !important; }
+      .founder-cohort-bars { width: 100% !important; display: flex !important; flex-direction: column !important; justify-content: center !important; flex: 1 !important; gap: 12px !important; }
+      .founder-cohort-row { width: 100% !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 5px !important; }
+      .founder-cohort-info { width: 100% !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; font-size: 0.78rem !important; }
       .founder-cohort-name { font-weight: 600 !important; color: #1e293b !important; }
       .founder-cohort-pct { font-weight: 700 !important; color: #64748b !important; }
-      .founder-cohort-track { width: 100% !important; height: 6px !important; background: #f1f5f9 !important; border-radius: 999px !important; overflow: hidden !important; }
-      .founder-cohort-fill { height: 100% !important; background: #006BFF !important; border-radius: 999px !important; transition: width 0.4s ease !important; }
+      .founder-cohort-track { width: 100% !important; height: 7px !important; flex: 0 0 auto !important; background: #eef2f7 !important; border-radius: 999px !important; overflow: hidden !important; }
+      .founder-cohort-fill { display: block !important; height: 100% !important; background: linear-gradient(90deg, #2563eb 0%, #006BFF 100%) !important; border-radius: 999px !important; transition: width 0.4s ease !important; }
       .founder-rev-content { display: flex !important; flex-direction: column !important; gap: 12px !important; }
       .founder-rev-block { display: flex !important; flex-direction: column !important; gap: 3px !important; }
       .founder-rev-label { font-size: 0.74rem !important; font-weight: 600 !important; color: #64748b !important; display: flex !important; align-items: center !important; gap: 6px !important; }

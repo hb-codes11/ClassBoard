@@ -1567,21 +1567,28 @@
 }
 
 .founder-cohort-bars {
+  width: 100% !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 10px !important;
+  justify-content: center !important;
+  flex: 1 !important;
+  gap: 12px !important;
 }
 
 .founder-cohort-row {
+  width: 100% !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 4px !important;
+  align-items: stretch !important;
+  gap: 5px !important;
 }
 
 .founder-cohort-info {
+  width: 100% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
+  gap: 10px !important;
   font-size: 0.78rem !important;
 }
 
@@ -1597,17 +1604,27 @@
 
 .founder-cohort-track {
   width: 100% !important;
-  height: 6px !important;
-  background: #f1f5f9 !important;
+  height: 7px !important;
+  flex: 0 0 auto !important;
+  background: #eef2f7 !important;
   border-radius: 999px !important;
   overflow: hidden !important;
 }
 
 .founder-cohort-fill {
+  display: block !important;
   height: 100% !important;
-  background: #006BFF !important;
+  background: linear-gradient(90deg, #2563eb 0%, #006BFF 100%) !important;
   border-radius: 999px !important;
   transition: width 0.4s ease !important;
+}
+
+[data-theme="dark"] .founder-cohort-track {
+  background: #11223e !important;
+}
+
+[data-theme="dark"] .founder-cohort-name {
+  color: #eaf4ff !important;
 }
 
 .founder-rev-content {
