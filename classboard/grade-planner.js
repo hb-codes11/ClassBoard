@@ -92,6 +92,28 @@
     { code: 'UC3002T', name: 'Mentorship – II', kind: 'T', credit: 0.25, isMentorship: true }
   ];
 
+  // Semester 3 (Odd Semester - Dec 2026)
+  // Q-code qualifying courses and CL3018P (X Grade) are unchecked by default (22.25 graded cr / 28.25 total)
+  const SEM3_COURSES = [
+    { code: 'LN3003Q', name: 'Foreign Language (Q)', kind: 'Q', credit: 1.0 },
+    { code: 'LN3004Q', name: 'Indian Language (Q)', kind: 'Q', credit: 1.0 },
+    { code: 'CS3005PI', name: 'Computer Organization & Microprocessors (PI)', kind: 'PI', credit: 1.0 },
+    { code: 'CS3005T', name: 'Computer Organization & Microprocessors (T)', kind: 'T', credit: 3.0 },
+    { code: 'UC3009Q', name: 'Universal Human Values & Professional Ethics (Q)', kind: 'Q', credit: 2.0 },
+    { code: 'CS3023PI', name: 'Artificial Intelligence (PI)', kind: 'PI', credit: 1.0 },
+    { code: 'CS3023T', name: 'Artificial Intelligence (T)', kind: 'T', credit: 3.0 },
+    { code: 'CS3024PI', name: 'Java Programming (PI)', kind: 'PI', credit: 1.0 },
+    { code: 'CS3024T', name: 'Java Programming (T)', kind: 'T', credit: 3.0 },
+    { code: 'CS3021PI', name: 'Software Engineering (PI)', kind: 'PI', credit: 1.0 },
+    { code: 'CS3021T', name: 'Software Engineering (T)', kind: 'T', credit: 3.0 },
+    { code: 'LN3020T', name: 'Soft Skills-I (T)', kind: 'T', credit: 2.0 },
+    { code: 'VT3001Q', name: 'Vocational Training-I (Q)', kind: 'Q', credit: 1.0 },
+    { code: 'UC3003T', name: 'Mentorship-III (T)', kind: 'T', credit: 0.25, isMentorship: true },
+    { code: 'CS3020PI', name: 'Statistical Analysis (PI)', kind: 'PI', credit: 1.0 },
+    { code: 'CS3020T', name: 'Statistical Analysis (T)', kind: 'T', credit: 3.0 },
+    { code: 'CL3018P', name: 'Sports Club (P)', kind: 'P', credit: 1.0, isAudit: true }
+  ];
+
   const COLOR_PALETTES = [
     { accent: '#168BFF', bg: '#e5f1ff' },
     { accent: '#0a7f5a', bg: '#def6ec' },
@@ -102,7 +124,7 @@
   ];
 
   let state = {
-    activeTab: 'sem2', // 'sem1' or 'sem2'
+    activeTab: 'sem3', // 'sem1', 'sem2', or 'sem3'
     scale: { ...DEFAULT_SCALE },
     targetType: 'sgpa',
     targetGpa: 8.0,
@@ -114,6 +136,11 @@
       customCredits: {}
     },
     sem2: {
+      marks: {},
+      selected: {},
+      customCredits: {}
+    },
+    sem3: {
       marks: {},
       selected: {},
       customCredits: {}
@@ -130,7 +157,8 @@
           ...parsed,
           scale: { ...DEFAULT_SCALE, ...(parsed.scale || {}) },
           sem1: { ...state.sem1, ...(parsed.sem1 || {}) },
-          sem2: { ...state.sem2, ...(parsed.sem2 || {}) }
+          sem2: { ...state.sem2, ...(parsed.sem2 || {}) },
+          sem3: { ...state.sem3, ...(parsed.sem3 || {}) }
         };
       }
     } catch (e) {
@@ -149,10 +177,22 @@
   function getCourseComponents(course) {
     if (course.isAudit) return SWAYAM_SCHEME;
     if (course.isMentorship) return MENTORSHIP_SCHEME;
-    if (course.kind === 'P') {
+    if (course.kind === 'P' || course.kind === 'PI') {
       return course.isCpp ? CPP_PRACTICAL_SCHEME : PRACTICAL_SCHEME;
     }
     return THEORY_SCHEME;
+  }
+
+  function getCoursesForSem(semKey) {
+    if (semKey === 'sem1') return SEM1_COURSES;
+    if (semKey === 'sem2') return SEM2_COURSES;
+    return SEM3_COURSES;
+  }
+
+  function getSemLabel(semKey) {
+    if (semKey === 'sem1') return 'Semester 1';
+    if (semKey === 'sem2') return 'Semester 2';
+    return 'Semester 3';
   }
 
   function getGradeInfo(totalMarks, scale) {
@@ -192,7 +232,7 @@
     const semData = state[semKey];
 
     courses.forEach((course, idx) => {
-      const isSelected = semData.selected[course.code] !== undefined ? semData.selected[course.code] : !course.isAudit;
+      const isSelected = semData.selected[course.code] !== undefined ? semData.selected[course.code] : (!course.isAudit && course.kind !== 'Q');
       const currentCredit = semData.customCredits[course.code] !== undefined ? semData.customCredits[course.code] : course.credit;
       const palette = COLOR_PALETTES[idx % COLOR_PALETTES.length];
       const components = getCourseComponents(course);
@@ -204,13 +244,16 @@
       card.style.setProperty('--card-accent', palette.accent);
       card.style.setProperty('--card-tint', palette.bg);
 
+      const kindBadge = (course.kind === 'P' || course.kind === 'PI') ? 'LAB' : (course.kind === 'Q' ? 'Q' : 'TH');
+      const kindText = course.kind === 'PI' ? 'Practical (PI)' : (course.kind === 'P' ? 'Practical' : (course.kind === 'Q' ? 'Qualifying / New' : 'Theory'));
+
       card.innerHTML = `
         <summary class="planner-subject-summary">
           <input class="planner-course-checkbox" type="checkbox" aria-label="Include ${course.name} in calculation" ${isSelected ? 'checked' : ''}>
-          <div class="planner-subject-icon">${course.kind === 'P' ? 'LAB' : 'TH'}</div>
+          <div class="planner-subject-icon">${kindBadge}</div>
           <div class="planner-subject-header">
             <div class="planner-subject-name">${course.name}</div>
-            <div class="planner-subject-meta">${course.code} · ${course.kind === 'P' ? 'Practical' : 'Theory'} ${course.isAudit ? '· Audit/SWAYAM' : ''}</div>
+            <div class="planner-subject-meta">${course.code} · ${kindText} ${course.isAudit ? '· Audit/X Grade' : ''}</div>
           </div>
           <div class="planner-subject-badge-wrap">
             <span class="planner-grade-badge" data-course-grade>—</span>
@@ -222,7 +265,7 @@
         </summary>
         <div class="planner-marks-body">
           <div class="planner-marks-notice">
-            ${course.isAudit ? 'SWAYAM / Audit Course: Grade X does not earn SGPA credits on official slips unless registered for credit.' : 'Enter marks received so far; leave future components blank to calculate your target trajectory.'}
+            ${course.isAudit ? 'Audit Course (X Grade): Does not earn SGPA credits on official slips.' : (course.kind === 'Q' ? 'Qualifying Course (Q): Unchecked by default; check the box above if you want to include it in SGPA calculation.' : 'Enter marks received so far; leave future components blank to calculate your target trajectory.')}
           </div>
           <div class="planner-marks-grid"></div>
         </div>
@@ -318,7 +361,7 @@
     const courseStats = [];
 
     courses.forEach((course) => {
-      const isSelected = semData.selected[course.code] !== undefined ? semData.selected[course.code] : !course.isAudit;
+      const isSelected = semData.selected[course.code] !== undefined ? semData.selected[course.code] : (!course.isAudit && course.kind !== 'Q');
       if (!isSelected) return;
 
       const credit = semData.customCredits[course.code] !== undefined ? semData.customCredits[course.code] : course.credit;
@@ -380,7 +423,7 @@
 
   function recalculate() {
     const semKey = state.activeTab;
-    const courses = semKey === 'sem1' ? SEM1_COURSES : SEM2_COURSES;
+    const courses = getCoursesForSem(semKey);
     const results = computeSemesterResults(courses, semKey);
 
     // Update grade badges on subject cards
@@ -423,11 +466,12 @@
       maximumEl.textContent = results.registeredCredits > 0 && !results.hasInvalidMark ? results.maxSgpa.toFixed(2) : '—';
     }
 
-    // Cumulative Dual-Semester Summary
+    // Cumulative Multi-Semester Summary
     const sem1Results = computeSemesterResults(SEM1_COURSES, 'sem1');
     const sem2Results = computeSemesterResults(SEM2_COURSES, 'sem2');
-    const totalRegCredits = sem1Results.registeredCredits + sem2Results.registeredCredits;
-    const totalWeighted = sem1Results.weightedPoints + sem2Results.weightedPoints;
+    const sem3Results = computeSemesterResults(SEM3_COURSES, 'sem3');
+    const totalRegCredits = sem1Results.registeredCredits + sem2Results.registeredCredits + sem3Results.registeredCredits;
+    const totalWeighted = sem1Results.weightedPoints + sem2Results.weightedPoints + sem3Results.weightedPoints;
     const combinedCgpa = totalRegCredits > 0 ? totalWeighted / totalRegCredits : 0;
 
     const cgpaDisplayEl = document.getElementById('plannerDualCgpa');
@@ -438,6 +482,8 @@
     if (sem1SummaryEl) sem1SummaryEl.textContent = `${sem1Results.sgpa.toFixed(2)} (${sem1Results.registeredCredits} cr)`;
     const sem2SummaryEl = document.getElementById('plannerSem2Summary');
     if (sem2SummaryEl) sem2SummaryEl.textContent = `${sem2Results.sgpa.toFixed(2)} (${sem2Results.registeredCredits} cr)`;
+    const sem3SummaryEl = document.getElementById('plannerSem3Summary');
+    if (sem3SummaryEl) sem3SummaryEl.textContent = `${sem3Results.sgpa.toFixed(2)} (${sem3Results.registeredCredits} cr)`;
 
     // Target Calculation
     if (!targetResultEl) return;
@@ -544,7 +590,7 @@
         PH3001T: { MST: 16, Attendance: 4, Conduct: 4, 'End semester': 36, Recap: 7, 'Course proficiency': 7 }, // 74 -> A
         UC3001T: { 'Mentorship evaluation': 95 } // 95 -> O
       };
-    } else {
+    } else if (semKey === 'sem2') {
       // Sem 2 sample matching official slip: SGPA 9.21 (20.25 credits)
       // CH3001P (A+:9), CH3001T (A+:9), CS3002P (O:10), CS3002T (O:10), CS3010P (O:10), CS3010T (A+:9),
       // CS3011P (A+:9), CS3011T (O:10), MA3002T (A:8), ME3002P (A+:9), UC3002T (O:10)
@@ -562,40 +608,69 @@
         ME3002P: { Attendance: 9, Conduct: 9, File: 18, Viva: 32, 'Course proficiency': 16 }, // 84 -> A+
         UC3002T: { 'Mentorship evaluation': 96 } // 96 -> O
       };
+    } else {
+      // Sem 3 sample marks (22.25 graded credits; Q & X Grade courses unchecked by default)
+      semData.selected = {
+        LN3003Q: false,
+        LN3004Q: false,
+        UC3009Q: false,
+        VT3001Q: false,
+        CL3018P: false
+      };
+      semData.marks = {
+        CS3005PI: { Attendance: 9, Conduct: 9, File: 18, Viva: 34, 'Course proficiency': 17 },
+        CS3005T: { MST: 16, Attendance: 4, Conduct: 4, 'End semester': 38, Recap: 8, 'Course proficiency': 8 },
+        CS3023PI: { Attendance: 10, Conduct: 9, File: 18, Viva: 35, 'Course proficiency': 17 },
+        CS3023T: { MST: 17, Attendance: 5, Conduct: 4, 'End semester': 41, Recap: 8, 'Course proficiency': 8 },
+        CS3024PI: { Attendance: 10, Conduct: 10, File: 19, Viva: 36, 'Course proficiency': 18 },
+        CS3024T: { MST: 18, Attendance: 5, Conduct: 5, 'End semester': 43, Recap: 9, 'Course proficiency': 8 },
+        CS3021PI: { Attendance: 9, Conduct: 9, File: 18, Viva: 33, 'Course proficiency': 17 },
+        CS3021T: { MST: 16, Attendance: 5, Conduct: 4, 'End semester': 40, Recap: 8, 'Course proficiency': 8 },
+        LN3020T: { MST: 17, Attendance: 5, Conduct: 5, 'End semester': 41, Recap: 8, 'Course proficiency': 8 },
+        UC3003T: { 'Mentorship evaluation': 95 },
+        CS3020PI: { Attendance: 9, Conduct: 9, File: 18, Viva: 34, 'Course proficiency': 17 },
+        CS3020T: { MST: 16, Attendance: 4, Conduct: 4, 'End semester': 39, Recap: 8, 'Course proficiency': 8 }
+      };
     }
     saveCurrentState();
     initGradePlannerUI();
-    if (window.showToast) window.showToast(`Loaded sample verification marks for ${semKey === 'sem1' ? 'Semester 1' : 'Semester 2'}.`);
+    if (window.showToast) window.showToast(`Loaded sample verification marks for ${getSemLabel(semKey)}.`);
   }
 
   function resetSemesterMarks(semKey) {
     state[semKey].marks = {};
     saveCurrentState();
     initGradePlannerUI();
-    if (window.showToast) window.showToast(`Cleared marks for ${semKey === 'sem1' ? 'Semester 1' : 'Semester 2'}.`);
+    if (window.showToast) window.showToast(`Cleared marks for ${getSemLabel(semKey)}.`);
   }
 
   function initGradePlannerUI() {
     const sem1Container = document.getElementById('plannerSem1Subjects');
     const sem2Container = document.getElementById('plannerSem2Subjects');
+    const sem3Container = document.getElementById('plannerSem3Subjects');
     const scaleContainer = document.getElementById('plannerScale');
 
     if (scaleContainer) renderScaleInputs(scaleContainer);
     if (sem1Container) renderCourseCards(SEM1_COURSES, 'sem1', sem1Container);
     if (sem2Container) renderCourseCards(SEM2_COURSES, 'sem2', sem2Container);
+    if (sem3Container) renderCourseCards(SEM3_COURSES, 'sem3', sem3Container);
 
     // Sync tab visibility
     const sem1Panel = document.getElementById('plannerPanelSem1');
     const sem2Panel = document.getElementById('plannerPanelSem2');
+    const sem3Panel = document.getElementById('plannerPanelSem3');
     const tabSem1Btn = document.getElementById('plannerTabSem1');
     const tabSem2Btn = document.getElementById('plannerTabSem2');
+    const tabSem3Btn = document.getElementById('plannerTabSem3');
 
     if (sem1Panel && sem2Panel && tabSem1Btn && tabSem2Btn) {
-      const isSem1 = state.activeTab === 'sem1';
-      sem1Panel.hidden = !isSem1;
-      sem2Panel.hidden = isSem1;
-      tabSem1Btn.classList.toggle('active', isSem1);
-      tabSem2Btn.classList.toggle('active', !isSem1);
+      const active = state.activeTab;
+      sem1Panel.hidden = active !== 'sem1';
+      sem2Panel.hidden = active !== 'sem2';
+      if (sem3Panel) sem3Panel.hidden = active !== 'sem3';
+      tabSem1Btn.classList.toggle('active', active === 'sem1');
+      tabSem2Btn.classList.toggle('active', active === 'sem2');
+      if (tabSem3Btn) tabSem3Btn.classList.toggle('active', active === 'sem3');
     }
 
     // Sync Target inputs
@@ -617,6 +692,7 @@
   function setupEventListeners() {
     const tabSem1Btn = document.getElementById('plannerTabSem1');
     const tabSem2Btn = document.getElementById('plannerTabSem2');
+    const tabSem3Btn = document.getElementById('plannerTabSem3');
     const toggleAllBtn = document.getElementById('plannerToggleAll');
     const targetTypeSelect = document.getElementById('plannerTargetType');
     const targetGpaInput = document.getElementById('plannerTargetGpa');
@@ -637,6 +713,14 @@
     if (tabSem2Btn) {
       tabSem2Btn.addEventListener('click', () => {
         state.activeTab = 'sem2';
+        saveCurrentState();
+        initGradePlannerUI();
+      });
+    }
+
+    if (tabSem3Btn) {
+      tabSem3Btn.addEventListener('click', () => {
+        state.activeTab = 'sem3';
         saveCurrentState();
         initGradePlannerUI();
       });
@@ -688,16 +772,23 @@
     if (importSem1GpaBtn) {
       importSem1GpaBtn.addEventListener('click', () => {
         const s1 = computeSemesterResults(SEM1_COURSES, 'sem1');
-        if (s1.registeredCredits > 0) {
-          state.priorGpa = s1.sgpa.toFixed(2);
-          state.priorCredits = s1.registeredCredits.toFixed(2).replace(/\.00$/, '');
+        const s2 = computeSemesterResults(SEM2_COURSES, 'sem2');
+        const useBoth = state.activeTab === 'sem3' && (s1.registeredCredits + s2.registeredCredits) > 0;
+        const credits = useBoth ? (s1.registeredCredits + s2.registeredCredits) : s1.registeredCredits;
+        const gpa = useBoth
+          ? ((s1.weightedPoints + s2.weightedPoints) / credits)
+          : s1.sgpa;
+
+        if (credits > 0) {
+          state.priorGpa = gpa.toFixed(2);
+          state.priorCredits = credits.toFixed(2).replace(/\.00$/, '');
           if (priorGpaInput) priorGpaInput.value = state.priorGpa;
           if (priorCreditsInput) priorCreditsInput.value = state.priorCredits;
           saveCurrentState();
           recalculate();
-          if (window.showToast) window.showToast(`Imported Sem 1 SGPA (${state.priorGpa}) & credits (${state.priorCredits})`);
+          if (window.showToast) window.showToast(`Imported ${useBoth ? 'Sem 1+2 CGPA' : 'Sem 1 SGPA'} (${state.priorGpa}) & credits (${state.priorCredits})`);
         } else {
-          if (window.showToast) window.showToast('No registered credits in Semester 1 to import.');
+          if (window.showToast) window.showToast('No registered prior credits to import.');
         }
       });
     }
@@ -710,7 +801,7 @@
 
     if (resetMarksBtn) {
       resetMarksBtn.addEventListener('click', () => {
-        if (confirm(`Clear all entered marks for ${state.activeTab === 'sem1' ? 'Semester 1' : 'Semester 2'}?`)) {
+        if (confirm(`Clear all entered marks for ${getSemLabel(state.activeTab)}?`)) {
           resetSemesterMarks(state.activeTab);
         }
       });
