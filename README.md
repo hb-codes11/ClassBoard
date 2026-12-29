@@ -100,3 +100,7 @@ Keep the Supabase service-role key private. The browser should only receive the 
   <strong>Made for the INTEL-1 and INTEL-2 class communities 💙</strong><br>
   <sub>Built to keep class resources, updates, schedules, and coordination together.</sub>
 </p>
+
+## Local performance profiling
+
+From the repository root, run `npm ci` with development dependencies and then `npm run profile`. This runs Fast Anything 1.8.1 against the Grade & SGPA Planner for semesters 1–3 using synthetic marks. It does not measure page loads or run in the deployed app. The local `.fast/` directory is ignored by Git. Check `.fast/app.log` for workload output.

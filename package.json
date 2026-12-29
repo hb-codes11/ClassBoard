@@ -1,0 +1,11 @@
+{
+  "name": "classboard-dev",
+  "private": true,
+  "scripts": {
+    "profile": "npm run profile:planner",
+    "profile:planner": "fast-anything scan -- node tools/profile-planner.mjs"
+  },
+  "devDependencies": {
+    "@el4cteo/fast-anything": "1.8.1"
+  }
+}
